@@ -15,7 +15,7 @@ namespace madong\laravel\wf\model;
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use madong\basic\BaseLaORMModel;
+use madong\laravel\wf\basic\BaseModel;
 use madong\ingenious\interface\model\IProcessForm;
 
 /**
@@ -24,7 +24,7 @@ use madong\ingenious\interface\model\IProcessForm;
  * @author Mr.April
  * @since  1.0
  */
-class ProcessForm extends BaseLaORMModel implements IProcessForm
+class ProcessForm extends BaseModel implements IProcessForm
 {
 
     /**

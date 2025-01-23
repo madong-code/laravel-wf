@@ -19,8 +19,6 @@ use support\Db;
 abstract class BaseService
 {
 
-    use ServicesTrait;
-
     /**
      * 模型注入
      *

@@ -15,10 +15,10 @@ namespace madong\laravel\wf\model;
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use madong\basic\BaseLaORMModel;
 use madong\ingenious\interface\model\IProcessType;
+use madong\laravel\wf\basic\BaseModel;
 
-class ProcessType extends BaseLaORMModel implements IProcessType
+class ProcessType extends BaseModel implements IProcessType
 {
     use SoftDeletes;
 

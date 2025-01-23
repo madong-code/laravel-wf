@@ -13,11 +13,11 @@
 
 namespace madong\laravel\wf\model;
 
-use madong\basic\BaseLaORMModel;
 use madong\ingenious\enums\ProcessConstEnum;
 use madong\ingenious\interface\model\IProcessInstanceHistory;
+use madong\laravel\wf\basic\BaseModel;
 
-class ProcessInstanceHistory extends BaseLaORMModel implements IProcessInstanceHistory
+class ProcessInstanceHistory extends BaseModel implements IProcessInstanceHistory
 {
     /**
      * 数据表主键

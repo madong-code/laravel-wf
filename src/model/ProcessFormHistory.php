@@ -13,10 +13,10 @@
 
 namespace madong\laravel\wf\model;
 
-use madong\basic\BaseLaORMModel;
+use madong\laravel\wf\basic\BaseModel;
 use madong\ingenious\interface\model\IProcessFormHistory;
 
-class ProcessFormHistory extends BaseLaORMModel implements IProcessFormHistory
+class ProcessFormHistory extends BaseModel implements IProcessFormHistory
 {
 
     /**

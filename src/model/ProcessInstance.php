@@ -17,12 +17,13 @@ use Illuminate\Support\Carbon;
 use madong\basic\BaseLaORMModel;
 use madong\ingenious\enums\ProcessConstEnum;
 use madong\ingenious\interface\model\IProcessInstance;
+use madong\laravel\wf\basic\BaseModel;
 
 /**
  * @property mixed $create_time
  * @property mixed $update_time
  */
-class ProcessInstance extends BaseLaORMModel implements IProcessInstance
+class ProcessInstance extends BaseModel implements IProcessInstance
 {
 
     /**

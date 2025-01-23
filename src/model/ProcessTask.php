@@ -15,10 +15,10 @@ namespace madong\laravel\wf\model;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use madong\basic\BaseLaORMModel;
+use madong\laravel\wf\basic\BaseModel;
 use madong\ingenious\interface\model\IProcessTask;
 
-class ProcessTask extends BaseLaORMModel implements IProcessTask
+class ProcessTask extends BaseModel implements IProcessTask
 {
 
     /**

@@ -13,10 +13,11 @@
 
 namespace madong\laravel\wf\model;
 
-use madong\basic\BaseLaORMModel;
-use madong\ingenious\interface\model\IProcessSurrogate;
 
-class ProcessSurrogate extends BaseLaORMModel implements IProcessSurrogate
+use madong\ingenious\interface\model\IProcessSurrogate;
+use madong\laravel\wf\basic\BaseModel;
+
+class ProcessSurrogate extends BaseModel implements IProcessSurrogate
 {
 
     /**

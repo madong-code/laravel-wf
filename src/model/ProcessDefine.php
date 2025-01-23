@@ -13,7 +13,7 @@
 
 namespace madong\laravel\wf\model;
 
-use madong\basic\BaseLaORMModel;
+use madong\laravel\wf\basic\BaseModel;
 use madong\ingenious\interface\model\IProcessDefine;
 
 /**
@@ -22,7 +22,7 @@ use madong\ingenious\interface\model\IProcessDefine;
  * @author Mr.April
  * @since  1.0
  */
-class ProcessDefine extends BaseLaORMModel implements IProcessDefine
+class ProcessDefine extends BaseModel implements IProcessDefine
 {
 
     /**

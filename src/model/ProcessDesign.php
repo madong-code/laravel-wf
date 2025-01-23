@@ -15,7 +15,7 @@ namespace madong\laravel\wf\model;
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use madong\basic\BaseLaORMModel;
+use madong\laravel\wf\basic\BaseModel;
 use madong\ingenious\interface\model\IProcessDesign;
 
 /**
@@ -24,7 +24,7 @@ use madong\ingenious\interface\model\IProcessDesign;
  * @author Mr.April
  * @since  1.0
  */
-class ProcessDesign extends BaseLaORMModel implements IProcessDesign
+class ProcessDesign extends BaseModel implements IProcessDesign
 {
 
 //    use SoftDeletes;

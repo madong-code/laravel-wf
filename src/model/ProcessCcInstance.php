@@ -13,8 +13,8 @@
 
 namespace madong\laravel\wf\model;
 
-use madong\basic\BaseLaORMModel;
 use madong\ingenious\interface\model\IProcessCcInstance;
+use madong\laravel\wf\basic\BaseModel;
 
 /**
  * 流程实例抄送-模型
@@ -22,7 +22,7 @@ use madong\ingenious\interface\model\IProcessCcInstance;
  * @author Mr.April
  * @since  1.0
  */
-class ProcessCcInstance extends BaseLaORMModel implements IProcessCcInstance
+class ProcessCcInstance extends  BaseModel implements IProcessCcInstance
 {
 
     /**

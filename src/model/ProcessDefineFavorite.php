@@ -13,7 +13,7 @@
 
 namespace madong\laravel\wf\model;
 
-use madong\basic\BaseLaORMModel;
+use madong\laravel\wf\basic\BaseModel;
 use madong\ingenious\interface\model\IProcessDefineFavorite;
 
 /**
@@ -22,7 +22,7 @@ use madong\ingenious\interface\model\IProcessDefineFavorite;
  * @author Mr.April
  * @since  1.0
  */
-class ProcessDefineFavorite extends BaseLaORMModel implements IProcessDefineFavorite
+class ProcessDefineFavorite extends BaseModel implements IProcessDefineFavorite
 {
 
     /**

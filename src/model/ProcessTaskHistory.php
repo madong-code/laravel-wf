@@ -13,10 +13,10 @@
 
 namespace madong\laravel\wf\model;
 
-use madong\basic\BaseLaORMModel;
 use madong\ingenious\interface\model\IProcessTaskHistory;
+use madong\laravel\wf\basic\BaseModel;
 
-class ProcessTaskHistory extends BaseLaORMModel implements IProcessTaskHistory
+class ProcessTaskHistory extends BaseModel implements IProcessTaskHistory
 {
 
     /**

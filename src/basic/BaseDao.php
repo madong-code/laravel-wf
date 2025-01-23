@@ -100,7 +100,6 @@ abstract class BaseDao
     {
         // 获取模型的查询构建器
         $query = $this->getModel()->query();
-
         // 根据是否需要搜索来决定查询条件
         if ($search) {
             $query = $this->search($where); // search 返回的是一个查询构建器
@@ -173,11 +172,11 @@ abstract class BaseDao
                 return $className;
             }
             if (!class_exists($className)) {
-                throw new MadongException($className . ' 不是一个有效的模型类');
+                throw new \Exception($className . ' 不是一个有效的模型类');
             }
             return new $className();
         } catch (\Throwable $e) {
-            throw new MadongException($className . ' 未知模型: ' . $e->getMessage());
+            throw new \Exception($className . ' 未知模型: ' . $e->getMessage());
         }
     }
 
@@ -463,7 +462,7 @@ abstract class BaseDao
         $responses  = new \ReflectionClass($model);
 
         foreach ($where as $key => $value) {
-            $method = 'scope' . Str::studly($key);
+            $method = 'scope' . self::studly($key);
             if ($responses->hasMethod($method)) {
                 $with[]           = $key; // 将搜索器方法的键加入 $with
                 $withValues[$key] = $value; // 将对应的值存储到 $withValues
@@ -495,7 +494,7 @@ abstract class BaseDao
         [$with, $withValues, $otherWhere] = $this->getSearchData($where);
         $query = $this->getModel()->query();
         foreach ($with as $item) {
-            $func = Str::studly($item);
+            $func = self::studly($item);
             if (method_exists($this->getModel(), 'scope' . $func)) {
                 $value = $withValues[$item] ?? null;
                 if ($value !== null) {
@@ -709,4 +708,14 @@ abstract class BaseDao
         return $this->getModel()->where($where)->min($field);
     }
 
+
+    private function studly(string $string): string
+    {
+        // 用下划线分隔单词
+        $words = preg_split('/[\s_]+/', $string);
+        // 将每个单词的首字母大写并连接
+        $studlyCase = array_map('ucfirst', $words);
+        // 返回连接后的结果
+        return implode('', $studlyCase);
+    }
 }
