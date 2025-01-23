@@ -5,7 +5,7 @@
     "description": "laravel orm workflow service",
     "autoload": {
         "psr-4": {
-            "laravel-wf\\": "src"
+            "madong\\laravel\\wf\\": "src"
         }
     },
     "authors": [
