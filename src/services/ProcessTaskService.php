@@ -228,7 +228,7 @@ class ProcessTaskService extends BaseService implements IProcessTaskService
 
     public function getById(string|int $id): ?IProcessTask
     {
-        return $this->dao->get($id);
+        return $this->dao->getDetail(['id' => $id]);
     }
 
     public function addTaskActor(string|int $processTaskId, array|string|int $actors): void

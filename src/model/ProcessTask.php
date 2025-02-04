@@ -53,7 +53,7 @@ class ProcessTask extends BaseModel implements IProcessTask
     const CREATED_AT = 'create_time'; // 自定义创建时间字段
     const UPDATED_AT = 'update_time'; // 自定义更新时间字段
 
-    protected $appends = ['create_date', 'update_date', 'expire_date'];
+    protected $appends = ['create_date', 'update_date', 'expire_date', 'finish_date'];
 
     protected $casts = [
         'variable' => 'array', // 将 JSON 字段转换为 PHP 数组
@@ -98,6 +98,28 @@ class ProcessTask extends BaseModel implements IProcessTask
         if ($this->getAttribute('expire_time')) {
             try {
                 $timestamp = $this->getRawOriginal('expire_time');
+                if (empty($timestamp)) {
+                    return null;
+                }
+                $carbonInstance = Carbon::createFromTimestamp($timestamp);
+                return $carbonInstance->setTimezone(config('app.default_timezone'))->format('Y-m-d H:i:s');
+            } catch (\Exception $e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 完成时间
+     *
+     * @return string|null
+     */
+    public function getFinishDateAttribute(): ?string
+    {
+        if ($this->getAttribute('finish_time')) {
+            try {
+                $timestamp = $this->getRawOriginal('finish_time');
                 if (empty($timestamp)) {
                     return null;
                 }
@@ -268,6 +290,16 @@ class ProcessTask extends BaseModel implements IProcessTask
     public function actors(): HasMany
     {
         return $this->hasMany(ProcessTaskActor::class, 'process_task_id', 'id');
+    }
+
+    /**
+     * 关联父级流程实例
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function instance(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(ProcessInstance::class, 'process_instance_id');
     }
 
 }

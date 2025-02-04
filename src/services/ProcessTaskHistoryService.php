@@ -92,4 +92,9 @@ class ProcessTaskHistoryService extends BaseService implements IProcessTaskHisto
         return $this->dao->save($model->toArray());
     }
 
+    public function getById(string|int $id): ?IProcessTaskHistory
+    {
+        return $this->dao->getDetail(['id' => $id]);
+    }
+
 }

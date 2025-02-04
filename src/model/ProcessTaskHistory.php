@@ -13,7 +13,9 @@
 
 namespace madong\laravel\wf\model;
 
+use Carbon\Carbon;
 use madong\ingenious\interface\model\IProcessTaskHistory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use madong\laravel\wf\basic\BaseModel;
 
 class ProcessTaskHistory extends BaseModel implements IProcessTaskHistory
@@ -51,7 +53,7 @@ class ProcessTaskHistory extends BaseModel implements IProcessTaskHistory
     const CREATED_AT = 'create_time'; // 自定义创建时间字段
     const UPDATED_AT = 'update_time'; // 自定义更新时间字段
 
-    protected $appends = ['create_date', 'update_date'];
+    protected $appends = ['create_date', 'update_date', 'expire_date', 'finish_date'];
 
     protected $casts = [
         'variable' => 'array', // 将 JSON 字段转换为 PHP 数组
@@ -76,6 +78,50 @@ class ProcessTaskHistory extends BaseModel implements IProcessTaskHistory
         'update_time',
         'update_by',
     ];
+
+    /**
+     * 追加更新时间
+     *
+     * @return string|null
+     */
+    public function getExpireDateAttribute(): ?string
+    {
+        if ($this->getAttribute('expire_time')) {
+            try {
+                $timestamp = $this->getRawOriginal('expire_time');
+                if (empty($timestamp)) {
+                    return null;
+                }
+                $carbonInstance = Carbon::createFromTimestamp($timestamp);
+                return $carbonInstance->setTimezone(config('app.default_timezone'))->format('Y-m-d H:i:s');
+            } catch (\Exception $e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 完成时间
+     *
+     * @return string|null
+     */
+    public function getFinishDateAttribute(): ?string
+    {
+        if ($this->getAttribute('finish_time')) {
+            try {
+                $timestamp = $this->getRawOriginal('finish_time');
+                if (empty($timestamp)) {
+                    return null;
+                }
+                $carbonInstance = Carbon::createFromTimestamp($timestamp);
+                return $carbonInstance->setTimezone(config('app.default_timezone'))->format('Y-m-d H:i:s');
+            } catch (\Exception $e) {
+                return null;
+            }
+        }
+        return null;
+    }
 
     /**
      * ID-搜索器
@@ -217,6 +263,21 @@ class ProcessTaskHistory extends BaseModel implements IProcessTaskHistory
         if (!empty($value)) {
             $query->where('task_parent_id', $value);
         }
+    }
+
+    public function actors(): HasMany
+    {
+        return $this->hasMany(ProcessTaskActorHistory::class, 'process_task_id', 'id');
+    }
+
+    /**
+     * 关联父级流程实例
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function instance(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(ProcessInstanceHistory::class, 'process_instance_id');
     }
 
 }
