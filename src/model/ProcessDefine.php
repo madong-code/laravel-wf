@@ -134,6 +134,19 @@ class ProcessDefine extends BaseModel implements IProcessDefine
     }
 
     /**
+     * 是否活动流程
+     *
+     * @param $query
+     * @param $value
+     */
+    public function scopeIsActive($query, $value)
+    {
+        if (!empty($value)) {
+            $query->where('is_active', $value);
+        }
+    }
+
+    /**
      * 分类搜索器
      *
      * @param $query

@@ -13,7 +13,6 @@
 
 namespace madong\laravel\wf\model;
 
-
 use madong\ingenious\interface\model\IProcessSurrogate;
 use madong\laravel\wf\basic\BaseModel;
 
@@ -52,7 +51,7 @@ class ProcessSurrogate extends BaseModel implements IProcessSurrogate
     const CREATED_AT = 'create_time'; // 自定义创建时间字段
     const UPDATED_AT = 'update_time'; // 自定义更新时间字段
 
-    protected $appends = ['type_id', 'display_name', 'version', 'create_date', 'update_date'];
+    protected $appends = ['type_id', 'display_name', 'version', 'create_date', 'update_date', 'start_date', 'end_date'];
 
     protected $fillable = [
         'id',
@@ -67,6 +66,38 @@ class ProcessSurrogate extends BaseModel implements IProcessSurrogate
         'update_time',
         'update_by',
     ];
+
+    public function getStartDateAttribute(): ?string
+    {
+        if ($this->getAttribute('start_time')) {
+            try {
+                $timestamp = $this->getRawOriginal('start_time');
+                if (empty($timestamp)) {
+                    return null;
+                }
+                return date('Y-m-d H:i:s', $timestamp);
+            } catch (\Exception $e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public function getEndDateAttribute(): ?string
+    {
+        if ($this->getAttribute('end_time')) {
+            try {
+                $timestamp = $this->getRawOriginal('end_time');
+                if (empty($timestamp)) {
+                    return null;
+                }
+                return date('Y-m-d H:i:s', $timestamp);
+            } catch (\Exception $e) {
+                return null;
+            }
+        }
+        return null;
+    }
 
     /**
      * 定义访问器

@@ -80,6 +80,7 @@ class ProcessDefineService extends BaseService implements IProcessDefineService
             ['type_id', ''],
             ['enabled', ''],
             ['version', ''],
+            ['is_active'],
         ]);
         [$page, $limit] = Pagination::getPageValue($param);
         $items = $this->dao->selectList($where, '*', $page, $limit, 'name,version', [], true);

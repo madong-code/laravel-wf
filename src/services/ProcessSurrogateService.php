@@ -45,7 +45,11 @@ class ProcessSurrogateService extends BaseService implements IProcessSurrogateSe
     public function updated(object $param): bool
     {
         AssertHelper::notNull($param->id ?? '', '参数ID不能为空');
-        $model = $this->dao->get($param->id);
+        AssertHelper::notNull($param->start_time ?? '', '起始时间不能为空');
+        AssertHelper::notNull($param->end_time ?? '', '结束时间不能为空');
+        $param->start_time = DateTimeHelper::convertToTimestamp($param->start_time);
+        $param->end_time   = DateTimeHelper::convertToTimestamp($param->end_time);
+        $model             = $this->dao->get($param->id);
         PropertyCopier::copyProperties($param, $model);
         return $model->save();
     }

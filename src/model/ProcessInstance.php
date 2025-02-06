@@ -78,7 +78,7 @@ class ProcessInstance extends BaseModel implements IProcessInstance
         'update_user',
     ];
 
-    protected $appends = ['ext', 'form_data', 'create_date','update_date'];
+    protected $appends = ['ext', 'form_data', 'create_date', 'update_date'];
 
     /**
      * 定义访问器
@@ -172,7 +172,11 @@ class ProcessInstance extends BaseModel implements IProcessInstance
     public function scopeBusinessNo($query, $value)
     {
         if ($value) {
-            $query->where('business_no', $value);
+            if (is_array($value)) {
+                $query->whereIn('business_no', $value);
+            } else {
+                $query->where('business_no', $value);
+            }
         }
     }
 
