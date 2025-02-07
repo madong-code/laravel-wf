@@ -78,7 +78,10 @@ class BaseModel extends Model
 
     protected function initialize()
     {
-        $this->connection = \request()->dataSource ?? config('database.default');
+        //兼容wf插件数据库操作
+        if (function_exists('getWfPluginConfig') && !empty(getWfPluginConfig())) {
+            $this->connection = getWfPluginConfig();
+        }
     }
 
     protected static function boot()
@@ -223,7 +226,6 @@ class BaseModel extends Model
         }
         return null;
     }
-
 
     /**
      * 设置创建人

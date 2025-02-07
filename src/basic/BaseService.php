@@ -37,9 +37,11 @@ abstract class BaseService
      */
     public function transaction(callable $closure, bool $isTran = true, ?string $connectionName = null): mixed
     {
-        //传入空追加数据库名称
         if (empty($connectionName)) {
-            $connectionName = \request()->dataSource ?? config('database.default');
+            //兼容wf插件数据库操作
+            if (function_exists('getWfPluginConfig') && !empty(getWfPluginConfig())) {
+                $connectionName = getWfPluginConfig();
+            }
         }
         return $isTran ? Db::connection($connectionName)->transaction($closure) : $closure();
     }
