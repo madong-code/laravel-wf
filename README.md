@@ -3,7 +3,7 @@
 ingenious Engine expands laravel orm
 
 ## 介绍
-laravel-wf 工作流工作流组件。Laravel的ORM结合Ingenious工作流引擎一个服务组件，为企业提供一套高效、灵活的工作流解决方案。
+laravel-wf 工作流扩展组件。Laravel的ORM结合Ingenious工作流引擎一个服务组件，为企业提供一套高效、灵活的工作流解决方案。
 
 
 ## 主要特性
